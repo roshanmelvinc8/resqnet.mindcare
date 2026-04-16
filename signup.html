@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResQNet Mindcare</title>
+
+<style>
+    
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0D47A1,#B71C1C);
+    color: white;
+  }
+
+  .container {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 25px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+  }
+
+  .gps-btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #1565C0;
+    color: white;
+    cursor: pointer;
+  }
+
+  .gps-btn:hover {
+    background: #0D47A1;
+  }
+
+  .contact-list {
+    margin-top: 10px;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .add-btn {
+    background: #E53935;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 50%;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg,#E53935,#1565C0);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2></h2>
+<!-- HEADER -->
+<div style="text-align:center; margin-bottom:20px;">
+
+  <!-- LOGO -->
+  <div style="
+    width:60px;
+    height:60px;
+    margin:0 auto 10px;
+    border-radius:15px;
+    background: linear-gradient(135deg,#e53935,#1565c0);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    font-weight:900;
+    color:white;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+  ">
+    <img src="logo.jpeg" alt="logo" style="
+  width:70px;
+  height:70px;
+  object-fit:contain;
+  margin-bottom:10px;
+">
+  </div>
+
+  <!-- TITLE -->
+  <h2 style="
+    color:white;
+    font-weight:800;
+    font-size:24px;
+    letter-spacing:0.5px;
+  ">
+    ResQNet MindCare
+  </h2>
+
+  <!-- TAGLINE -->
+  <p style="
+    color:rgba(255,255,255,0.6);
+    font-size:12px;
+    letter-spacing:1px;
+  ">
+    Every Second Matters
+  </p>
+
+</div>
+  <div class="form-group">
+    <label>Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+  </div>
+
+  <div class="form-group">
+    <label>Email</label>
+    <input type="email" id="email" placeholder="Enter your email">
+  </div>
+
+  <div class="form-group">
+    <label>Contact Number</label>
+    <input type="tel" id="phone" placeholder="Enter your number">
+  </div>
+<div class="form-group">
+ 
+  
+  <div class="form-group" style="position:relative;">
+  <label>Password</label>
+  
+  <input 
+    type="password" 
+    id="password"
+    placeholder="Enter your password"
+    style="
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:none;
+      outline:none;
+      font-size:14px;
+    "
+  >
+
+  <!-- Eye Icon -->
+  <span onclick="togglePassword()" style="
+    position:absolute;
+    right:15px;
+    top:38px;
+    cursor:pointer;
+    font-size:18px;
+  ">👁️</span>
+</div>
+
+<script>
+function togglePassword() {
+  var pass = document.getElementById("password");
+  pass.type = pass.type === "password" ? "text" : "password";
+}
+</script>
+</div>
+  <!-- GPS -->
+  <div class="form-group">
+    <label>Location (GPS)</label>
+    <input type="text" id="location" placeholder="Click button to fetch" readonly>
+    <button class="gps-btn" onclick="getLocation()">📍 Get Location</button>
+  </div>
+
+  <!-- Emergency Contacts -->
+  <div class="form-group">
+    <label>Emergency Contacts</label>
+    <div class="contact-list" id="contactList"></div>
+    <button class="add-btn" onclick="addContact()">+</button>
+  </div>
+
+  <button class="submit-btn" onclick="saveData()">🚀 Create Account</button>
+</div>
+
+<script>
+  // Add contact field
+  function addContact() {
+    const div = document.createElement("div");
+    div.className = "contact-item";
+
+    div.innerHTML = `
+      <input type="text" placeholder="Contact Name">
+      <input type="tel" placeholder="Phone Number">
+    `;
+
+    document.getElementById("contactList").appendChild(div);
+  }
+
+  // GPS function
+  function getLocation() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        document.getElementById("location").value = `Lat: ${lat}, Lon: ${lon}`;
+      }, function() {
+        alert("Location access denied ❌");
+      });
+    } else {
+      alert("Geolocation not supported");
+    }
+  }
+
+  // Save data
+  function saveData() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const location = document.getElementById("location").value;
+
+    const contacts = [];
+    document.querySelectorAll(".contact-item").forEach(item => {
+      const inputs = item.querySelectorAll("input");
+      contacts.push({
+        name: inputs[0].value,
+        phone: inputs[1].value
+      });
+    });
+
+    const userData = {
+      name, email, phone, location, contacts
+    };
+
+    localStorage.setItem("resqnet_user", JSON.stringify(userData));
+
+    alert("✅ Signup Successful!");
+    window.location.href = "main.html"; // redirect to home/dashboard
+  }
+
+  // Add one contact by default
+  addContact();
+</script>
+
+</html>   
